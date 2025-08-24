@@ -1,0 +1,162 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@600&family=Inter:wght@400;700&family=Dancing+Script:wght@700&display=swap');
+
+.message-editor {
+  max-width: 900px;
+  margin: calc(var(--spacing) * 6) auto;
+  padding: 0 calc(var(--spacing) * 2);
+  background: linear-gradient(180deg, #0a0a0a 0%, rgba(12, 199, 167, 0.05) 100%);
+}
+
+.letter-container {
+  background: rgba(10, 10, 10, 0.95);
+  border-radius: 1.5rem;
+  padding: calc(var(--spacing) * 4);
+  border: 2px solid rgba(12, 199, 167, 0.3);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(12, 199, 167, 0.2);
+
+  &:before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, rgba(12, 199, 167, 0.1), transparent 70%);
+    opacity: 0.3;
+    z-index: -1;
+  }
+
+  &:hover {
+    border-color: rgba(12, 199, 167, 0.4);
+    box-shadow: 0 10px 40px rgba(12, 199, 167, 0.25);
+  }
+}
+
+.letter-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--spacing) * 2);
+  font-size: 2.2rem;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  color: var(--accent-teal);
+  margin-bottom: calc(var(--spacing) * 2);
+  background: linear-gradient(135deg, var(--accent-teal), var(--accent-amber));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: glow 2s ease-in-out infinite alternate;
+
+  i {
+    color: var(--accent-amber);
+    font-size: 1.8rem;
+  }
+}
+
+.letter-subtitle {
+  text-align: center;
+  font-size: 1.4rem;
+  font-family: 'Dancing Script', cursive;
+  font-weight: 700;
+  color: var(--text-secondary);
+  margin-bottom: calc(var(--spacing) * 4);
+  text-shadow: 0 0 10px rgba(255, 191, 71, 0.3);
+}
+
+.letter-content {
+  color: var(--text-primary);
+  font-size: 1.15rem;
+  line-height: 1.8;
+  font-family: 'Inter', sans-serif;
+
+  ::ng-deep p {
+    margin-bottom: calc(var(--spacing) * 3);
+    &:last-child {
+      margin-bottom: 0;
+    }
+    strong {
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+    em {
+      font-style: italic;
+      color: var(--accent-teal);
+    }
+  }
+
+  .empty-message {
+    color: var(--text-secondary);
+    font-style: italic;
+    opacity: 0.7;
+    text-align: center;
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.3rem;
+  }
+}
+
+.letter-signature {
+  margin-top: calc(var(--spacing) * 4);
+  text-align: center;
+
+  .signature-text {
+    font-size: 1.3rem;
+    font-family: 'Dancing Script', cursive;
+    color: var(--text-secondary);
+    margin-bottom: calc(var(--spacing) * 1);
+  }
+
+  .signature-name {
+    font-size: 1.5rem;
+    font-family: 'Dancing Script', cursive;
+    color: var(--accent-amber);
+    font-weight: 700;
+    text-shadow: 0 0 10px rgba(255, 191, 71, 0.3);
+  }
+}
+
+@keyframes glow {
+  from {
+    filter: brightness(1) drop-shadow(0 0 10px rgba(12, 199, 167, 0.3));
+  }
+  to {
+    filter: brightness(1.2) drop-shadow(0 0 20px rgba(12, 199, 167, 0.5));
+  }
+}
+
+@media (max-width: 768px) {
+  .message-editor {
+    padding: 0 calc(var(--spacing) * 1);
+  }
+
+  .letter-container {
+    padding: calc(var(--spacing) * 3);
+  }
+
+  .letter-title {
+    font-size: 1.8rem;
+
+    i {
+      font-size: 1.4rem;
+    }
+  }
+
+  .letter-subtitle {
+    font-size: 1.2rem;
+  }
+
+  .letter-content {
+    font-size: 1rem;
+  }
+
+  .letter-signature {
+    .signature-text {
+      font-size: 1.1rem;
+    }
+    .signature-name {
+      font-size: 1.3rem;
+    }
+  }
+}

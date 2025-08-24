@@ -1,0 +1,106 @@
+.icon-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: calc(var(--spacing) * 3);
+  max-width: 600px;
+  margin: 0 auto;
+  padding: calc(var(--spacing) * 4);
+
+  @media (max-width: 768px) {
+    grid-template-columns: repeat(3, 1fr);
+    gap: calc(var(--spacing) * 2);
+  }
+}
+
+.icon-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--spacing) * 1.5);
+  padding: calc(var(--spacing) * 3);
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.02);
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, var(--accent-teal), var(--accent-amber));
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: -1;
+  }
+
+  &:hover {
+    transform: translateY(-8px) scale(1.05);
+    border-color: var(--accent-teal);
+    box-shadow: 0 10px 30px rgba(12, 199, 167, 0.3);
+
+    i {
+      transform: scale(1.2);
+      filter: drop-shadow(0 0 10px currentColor);
+    }
+
+    .icon-label {
+      color: var(--accent-teal);
+    }
+  }
+
+  &.active {
+    border-color: var(--accent-amber);
+    background: rgba(255, 191, 71, 0.1);
+
+    &::before {
+      opacity: 0.1;
+    }
+
+    i {
+      color: var(--accent-amber);
+      transform: scale(1.1);
+    }
+
+    .icon-label {
+      color: var(--accent-amber);
+      font-weight: 600;
+    }
+
+    &:hover {
+      border-color: var(--accent-amber);
+      box-shadow: 0 10px 30px rgba(255, 191, 71, 0.4);
+    }
+  }
+
+  i {
+    font-size: 2rem;
+    color: var(--accent-teal);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .icon-label {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    transition: all 0.3s ease;
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .icon-item {
+    &:hover {
+      transform: none;
+    }
+    
+    i {
+      transform: none !important;
+    }
+  }
+}
